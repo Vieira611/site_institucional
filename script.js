@@ -73,7 +73,7 @@ conversor.addEventListener('submit', async (evento) => {
     const resposta = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL', {
       signal: controlador.signal
     });
-    if (!resposta.ok) throw new Error('Falha na consulta de câmbio');
+    if (!resposta.ok) throw new Error('Falha na consulta');
     const cotacoes = await resposta.json();
     if (consultaCambio !== controlador) return;
 
@@ -182,7 +182,7 @@ formulario.addEventListener('submit', (evento) => {
     mostrarStatus(statusVoluntario, 'Confira os campos destacados.', 'erro');
     return;
   }
-  mostrarStatus(statusVoluntario, 'Dados validados nesta demonstração.', 'sucesso');
+  mostrarStatus(statusVoluntario, 'Dados validados.', 'sucesso');
 });
 
 formulario.noValidate = true;
@@ -210,9 +210,9 @@ if (window.L) {
     .on('loading', () => mostrarStatus(statusMapa, ''))
     .on('tileerror', () => mostrarStatus(statusMapa, 'Parte do mapa não pôde ser carregada.', 'erro'))
     .addTo(mapa);
-  const marcador = L.marker(pontoDemonstrativo, { alt: 'Ponto demonstrativo em Sousa (PB)' })
+  const marcador = L.marker(pontoDemonstrativo, { alt: 'Sousa (PB)' })
     .addTo(mapa)
-    .bindPopup('Ponto demonstrativo de arrecadação');
+    .bindPopup('Arrecadação');
 
   centralizarMapa.hidden = false;
   centralizarMapa.addEventListener('click', () => {
